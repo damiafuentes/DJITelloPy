@@ -10,6 +10,11 @@ keepRecording = True
 tello.streamon()
 frame_read = tello.get_frame_read()
 
+# Wait for the first frame to be received
+while frame_read.frame.shape == (300, 400, 3):
+    time.sleep(0.1)
+    
+
 def videoRecorder():
     # create a VideoWrite object, recoring to ./video.avi
     # 创建一个VideoWrite对象，存储画面至./video.avi
